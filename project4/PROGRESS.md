@@ -13,10 +13,10 @@ Add to the entry at the end of every class, and whenever you stop working. Short
 - Blocked: nothing.
 
 ## Between sessions · Tue 01 and Wed 02 Dec
-- Done:
-- check_project.py live checks OK (n of 15):
-- Next:
-- Blocked:
+- Done: worked at home on my own after the sessions, a little at a time: went back over the brief, the access patterns and the key design.
+- check_project.py live checks OK (n of 15): not run yet (first full run on Thu 03 Dec).
+- Next: run the pipeline end to end, chaos cards C1 and C4, evidence and README in Session 3.
+- Blocked: nothing.
 
 ## Session 3 · Thu 03 Dec
 - Done: ran the code pack end to end on Moto (stack, local Lambda, chalice local) and uploaded normal reader files; chaos card C1 (same file twice: B02 16 → 16, /files 11 → 11) and C4 (wrong table name: 3 attempts per file, 2 messages in the DLQ, redrive → C03 0 → 7, G07 0 → 6, DLQ 2 → 0); broke R3 on purpose (1 failed, 13 passed) and restored it (14 passed); check_project.py 15 of 15 live checks OK; screenshots docs/c4_lambda_terminal.png and docs/check_project.png; README run, architecture, data model, chaos, API and tests sections. Worked with Claude Code (see Acknowledgements).
