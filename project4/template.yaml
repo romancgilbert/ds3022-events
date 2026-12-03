@@ -1,0 +1,48 @@
+# Data Project 4, given code (30 Nov): single-table design, three items per event (the walkthrough design).
+# Using your own keys instead? Keep your template.yaml and model.py; describe whichever you submit in README "Data model".
+Parameters:
+  BucketName:
+    Type: String
+    Default: ds3022-access-events
+
+Resources:
+  Bucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Ref BucketName
+
+  Access:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: access
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: PK
+          AttributeType: S
+        - AttributeName: SK
+          AttributeType: S
+      KeySchema:
+        - AttributeName: PK
+          KeyType: HASH
+        - AttributeName: SK
+          KeyType: RANGE
+
+  FileLog:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: file_log
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: file_key
+          AttributeType: S
+      KeySchema:
+        - AttributeName: file_key
+          KeyType: HASH
+
+Outputs:
+  BucketName:
+    Value: !Ref Bucket
+  AccessTable:
+    Value: !Ref Access
+  FileLogTable:
+    Value: !Ref FileLog
